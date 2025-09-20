@@ -1,0 +1,399 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #ffe6eb;
+    text-align: center;
+    position: relative;
+    color: #333;
+}
+#player-container {
+    display: none;
+}
+#loading {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 9999;
+}
+#senhaScreen {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: #fff0f5;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+#senhaScreen .welcome-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5em;
+    color: #ff4d6d;
+    margin-top: 0;
+}
+#senhaScreen p {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ff4d6d;
+    margin-top: 20px;
+}
+#senhaInput {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #ff99ac;
+}
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+button:hover {
+    transform: translateY(-2px);
+    background-color: #ff2a51;
+}
+#musicBtn {
+    position: fixed;
+    top: 10px; right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 100;
+}
+#appContainer {
+    display: flex;
+    height: 100vh;
+}
+#menu {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    background: #ffc0cb;
+    padding: 20px 0;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    position: sticky;
+    top: 0;
+    height: 100%;
+}
+#menu button {
+    background: none;
+    border: none;
+    color: #ff4d6d;
+    font-size: 1em;
+    font-weight: bold;
+    padding: 15px 20px;
+    text-align: left;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin: 5px 0;
+}
+#menu button:hover {
+    background-color: #ff99ac;
+    color: white;
+    transform: none;
+}
+#content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+.aba {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.aba h2, h3 {
+    font-family: 'Dancing Script', cursive;
+    color: #ff4d6d;
+}
+.section-message {
+    font-style: italic;
+    color: #555;
+    font-size: 0.9em;
+    margin: 10px 0 20px;
+}
+.calendar-counter-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+}
+.counter-item {
+    background-color: #ff4d6d;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+    min-width: 50px;
+}
+.counter-item span:first-child {
+    font-size: 1.8em;
+}
+.counter-item .label {
+    font-size: 0.7em;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+.photo-carousel {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background: #fff;
+}
+/* Estilo para as fotos do carrossel e o vídeo ficarem menores e com visual de polaroid */
+#carousel-photo,
+#videoCalendario {
+    width: 60%; /* Ajusta o tamanho da foto e do vídeo */
+    max-width: 500px; /* Limita o tamanho máximo para que não fique gigante em telas grandes */
+    height: auto;
+    display: block;
+    margin: 20px auto; /* Centraliza a foto e o vídeo na tela */
+    border: 10px solid white; /* Adiciona a borda branca da polaroid */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Adiciona uma sombra para dar profundidade */
+    transform: rotate(-1deg); /* Gira levemente para dar um charme de polaroid */
+    transition: transform 0.3s ease-in-out;
+}
+#lugares, #filmes {
+    padding: 20px;
+    border-radius: 15px;
+}
+#lugares {
+    background-color: #E0F7F7;
+}
+#filmes {
+    background-color: #ff4d6d;
+    color: white;
+}
+#filmes h2, #filmes h3, #filmes p, #filmes label {
+    color: white;
+}
+#lugares .add-container input, #lugares .add-container button,
+#filmes .add-container input, #filmes .add-container button {
+    font-size: 1em;
+}
+#lugaresChecklist, #filmesChecklist {
+    max-width: 500px;
+    margin: 20px auto;
+}
+.lugar-item, .filme-item {
+    background-color: #ff99ac;
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    color: white;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.lugar-item.checked, .filme-item.checked {
+    background-color: #ffc0cb;
+    text-decoration: line-through;
+    opacity: 0.7;
+    color: #ff4d6d;
+}
+.lugar-item .check-btn, .filme-item .check-btn {
+    font-size: 1.2em;
+    padding: 5px;
+    cursor: pointer;
+}
+.lugar-item .delete-btn, .filme-item .delete-btn {
+    font-size: 1em;
+    font-weight: bold;
+    color: #fff;
+    background-color: #ff2a51;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+#novoLugar, #novoFilme {
+    border: 1px solid #ff99ac;
+    padding: 10px;
+    border-radius: 8px;
+}
+#filmes button {
+    background-color: #ffc0cb;
+    color: #ff4d6d;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#filmes button:hover {
+    background-color: #ff99ac;
+}
+.feedback-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+.form-box {
+    background-color: #ffc0cb;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    margin: 10px auto;
+}
+.form-box textarea {
+    width: 90%;
+    height: 100px;
+    padding: 10px;
+    border: 2px solid #ff4d6d;
+    border-radius: 5px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+.feedback-message {
+    font-weight: bold;
+    color: #ff4d6d;
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+/* MUDANÇAS NA CARTA */
+.carta-conteudo-direta {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: justify;
+    max-width: 600px;
+    margin: 20px auto;
+    z-index: 10;
+    position: relative;
+}
+/* Corações subindo - ANIMAÇÃO OTIMIZADA */
+.heart {
+    position: fixed;
+    bottom: 0;
+    color: red;
+    pointer-events: none;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+    z-index: 1;
+}
+@keyframes subir {
+    0% { transform: translateY(0); opacity: 0.8; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+.heart-click {
+    position: fixed;
+    color: red;
+    font-size: 24px;
+    animation: subirDoPonto 1.5s ease-out forwards;
+    z-index: 100;
+    pointer-events: none;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+}
+@keyframes subirDoPonto {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5) translateY(-50px); opacity: 0; }
+}
+@media (max-width: 768px) {
+    #appContainer {
+        flex-direction: column;
+    }
+    #menu {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+        position: relative;
+        box-shadow: none;
+    }
+    #menu button {
+        padding: 10px;
+        margin: 5px;
+        text-align: center;
+    }
+    #content {
+        padding: 10px;
+    }
+}
+/* Jogo da Memória */
+.game-info {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ff4d6d;
+    margin-bottom: 20px;
+}
+#game-message {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5em;
+    color: #ff4d6d;
+    margin-top: 10px;
+}
+.memory-game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 50px; /* ALTERAÇÃO: Espaço maior entre as cartas */
+    padding: 20px;
+    background-color: #fff0f5;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 20px auto;
+}
+.memory-card {
+    width: 100%;
+    padding-bottom: 100%; /* Mantém a proporção quadrada */
+    position: relative;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    transition: transform 0.5s;
+}
+.memory-card.flip {
+    transform: rotateY(180deg);
+}
+/* REMOVIDO: .memory-card.match - AGORA AS CARTAS PERMANECEM */
+.front-face,
+.back-face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 8px;
+    backface-visibility: hidden;
+    pointer-events: none; /* Impede que o clique na face frontal cause bugs */
+}
+.front-face {
+    transform: rotateY(180deg);
+    border: 5px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.back-face {
+    background-color: #ff99ac;
+    border: 5px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}

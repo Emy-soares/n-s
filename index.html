@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Nosso Cantinho 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="player-container">
+        <div id="player"></div>
+    </div>
+
+    <div id="loading">Carregando...</div>
+
+    <div id="senhaScreen">
+        <h2 class="welcome-text"></h2>
+        <p>Digite a senha</p>
+        <input type="password" id="senhaInput" placeholder="digite a senha">
+        <br>
+        <button onclick="verificarSenha()">Entrar</button>
+    </div>
+
+    <div id="appContainer" style="display: none;">
+        <nav id="menu">
+            <button onclick="abrirAba('momentos')">Nossos Momentos</button>
+            <button onclick="abrirAba('calendario')">Calendário do Amor</button>
+            <button onclick="abrirAba('filmes')">Sugestões de Filmes</button>
+            <button onclick="abrirAba('livro')">Nossa Carta</button>
+            <button onclick="abrirAba('lugares')">Lugares para Visitarmos</button>
+            <button onclick="abrirAba('jogo')">Jogo da Memória</button>
+            <button onclick="abrirAba('feedback')">Reclame/Elogie</button>
+        </nav>
+
+        <div id="musicBtn">🎵</div>
+
+        <div id="content">
+            <div id="momentos" class="aba">
+                <h2>Nossos Momentos 📸</h2>
+                <div class="photo-carousel">
+                    <img id="carousel-photo" src="" alt="Nossas Fotos">
+                </div>
+            </div>
+
+            <div id="calendario" class="aba">
+                <h2>Nossa jornada do amor</h2>
+                <p>há quanto tempo estamos juntos?</p>
+                <div class="calendar-counter-container">
+                    <div class="counter-item">
+                        <span id="years">00</span>
+                        <span class="label">Anos</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="months">00</span>
+                        <span class="label">Meses</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="days">00</span>
+                        <span class="label">Dias</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="hours">00</span>
+                        <span class="label">Horas</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="minutes">00</span>
+                        <span class="label">Minutos</span>
+                    </div>
+                    <div class="counter-item">
+                        <span id="seconds">00</span>
+                        <span class="label">Segundos</span>
+                    </div>
+                </div>
+                <p>eu te amo todo esse tempo ❤️</p>
+              <video id="videoCalendario" controls loop muted>
+    <source src="video/meu-video.mp4" type="video/mp4">
+    Seu navegador não suporta a reprodução de vídeos.
+</video>
+            </div>
+
+            <div id="filmes" class="aba">
+                <h2>Sugestões de Filmes 🎬</h2>
+                <p class="section-message">Nossa sessão de cinema particular, aqui ficam os filmes que queremos assistir juntinhos 🍿❤️</p>
+                <div class="filmes-container">
+                    <div class="add-container">
+                        <input type="text" id="novoFilme" placeholder="Adicionar um filme">
+                        <button onclick="adicionarFilme()">Adicionar</button>
+                    </div>
+                    <p id="msgFilmes"></p>
+                    <div id="filmesChecklist"></div>
+                </div>
+            </div>
+
+            <div id="livro" class="aba">
+                <h2>Para o amor da minha vidas 💌</h2>
+                <div class="carta-conteudo-direta">
+                    <p>Para meu amor,</p>
+                    <p>Aquele que transforma os meus dias em momentos inesquecíveis.</p>
+                    <p>Aquele que me faz rir, sonhar, me apoia e acredita em tudo o que somos juntos.</p>
+                    <p>Obrigada por ser meu amor, meu melhor amigo, meu porto seguro, meu tudo. Eu te amo hoje e sempre!</p>
+                    <p>E antes de começar, preciso falar sobre você.</p>
+                    <p>Sobre o quanto você é incrível, sobre o quanto me inspira e me faz feliz.</p>
+                    <p>Você tem esse jeitinho único que me encanta todos os dias, seja nos gestos mais simples ou nos sonhos mais grandiosos.</p>
+                    <p>Eu admiro profundamente quem você é, admiro a sua força, a sua dedicação e até mesmo as pequenas coisas que talvez você nem perceba que fazem tanta diferença no meu dia, na minha vida.</p>
+                    <p>O seu crescimento me enche de orgulho, e não há palavras que consigam descrever o quanto admiro tudo o que você está se tornando.</p>
+                    <p>Estar ao seu lado, vendo cada passo seu, faz meu amor por você crescer ainda mais.</p>
+                    <p>Hoje, 16 de setembro de 2025, comemoramos 4 anos juntos.</p>
+                    <p>Quatro anos de amor, de aprendizado, de risadas e até de desafios.</p>
+                    <p>Quatro anos que passaram rápido, mas que deixaram em mim memórias que vou guardar para sempre.</p>
+                    <p>Parece que foi ontem aquele primeiro beijo, aquele primeiro abraço, o primeiro "eu te amo"... os dias em que eu voltava para casa contando as horas para o amanhã chegar logo.</p>
+                    <p>Hoje não é muito diferente, né? Ainda conto as horas e os dias para te ver de novo, para te abraçar e ver aquele sorriso no seu rosto, sentir a segurança dos seus braços, o amor que só você me transmite, a paz que só você me dá.</p>
+                    <p>Foram dias em que nos descobrimos, meses em que aprendemos um sobre o outro, e anos em que crescemos lado a lado. Foram dias para nos acostumarmos com as manias um do outro, meses para entendermos a forma única de amar que cada um tem, e anos para perceber que nada disso foi em vão.</p>
+                    <p>É nesse cotidiano, cheio de pequenos gestos, que percebo o quanto sou feliz por ter você na minha vida. Seja em um abraço apertado, em um "eu te amo" inesperado, nas nossas aventuras pelas montanhas (um dos meus maiores sonhos realizados ao seu lado), ou até mesmo nas suas brincadeiras "bobas", nas cosquinhas e até nos puns altos que só a gente sabe rir juntos kkk.</p>
+                    <p>É nesse conjunto de momentos, dos mais grandiosos aos mais simples, que vejo como o nosso amor é verdadeiro e cheio de vida.</p>
+                    <p>Nem tudo foi fácil até aqui, e nós sabemos bem disso.</p>
+                    <p>Tivemos dias difíceis, meses de incertezas e até fases em que parecia que nada ia dar certo.</p>
+                    <p>Mas mesmo assim, escolhemos ficar. Escolhemos lutar pelo que sentimos, mesmo quando parecia mais fácil desistir, quando tudo parecia impossível.</p>
+                    <p>E é exatamente isso que me faz acreditar ainda mais no nosso amor: a forma como, mesmo nas tempestades, permanecemos um ao lado do outro.</p>
+                    <p>Descobrimos que amar não é só estar juntos nos momentos felizes, mas também segurar firme quando o mundo parece desmoronar.</p>
+                    <p>É estender a mão, levantar o outro quando cai, e nunca soltar.</p>
+                    <p>E eu tenho orgulho de nós, porque sobrevivemos e seguimos juntos, mais fortes do que nunca.</p>
+                    <p>Nosso amor é maior que tudo.</p>
+                    <p>Nesse tempo juntos, crescemos muito.</p>
+                    <p>Você, com toda a sua dedicação e esforço, me inspira a ser melhor todos os dias. São tantas coisas que melhoramos um pelo outro, e eu quero melhorar cada vez mais.</p>
+                    <p>E eu sei que não foi apenas um crescimento individual — nós crescemos como casal.</p>
+                    <p>Hoje temos mais cumplicidade, mais parceria e mais sonhos compartilhados.</p>
+                    <p>Cada conquista sua eu celebro como se fosse minha, e cada passo que damos juntos é a prova de que o nosso amor nos leva longe.</p>
+                    <p>Nossa maior conquista é, sem dúvidas, essa conexão linda que construímos, e que me faz acreditar que podemos enfrentar qualquer coisa.</p>
+                    <p>Olho para trás e vejo que cada detalhe dessa caminhada valeu a pena, porque tudo nos trouxe até aqui — mais fortes, mais maduros e mais unidos.</p>
+                    <p>Aqueles dois adolescentes de 17 anos que se conheceram na escola hoje são adultos de 21, mais maduros, mas com muito amor. E sei que isso nunca vai mudar.</p>
+                    <p>Quatro anos já passaram, mas ainda é só o começo da nossa história.</p>
+                    <p>Eu sonho com tantos outros aniversários ao seu lado.</p>
+                    <p>Sonho com o nosso casamento — aaah, o nosso casamento! Vai ser incrível, e eu sonho com isso todos os dias. Sei que Deus tem preparado coisas maravilhosas para nós.</p>
+                    <p>Sonho com viagens, conquistas, aventuras e novos momentos que ainda vamos viver.</p>
+                    <p>Sonho com uma vida simples, mas cheia de amor, feita de risadas inesperadas, abraços apertados e planos que vamos realizar juntos.</p>
+                    <p>Eu quero continuar escrevendo essa história com você até quando o tempo deixar, porque meu coração sabe que é ao seu lado que ele pertence.</p>
+                    <p>E não importa o que aconteça, eu sempre vou te escolher, todos os dias, para sempre.</p>
+                    <p>Com todo o meu amor,<br>Emilly</p>
+                </div>
+            </div>
+
+            <div id="lugares" class="aba">
+                <h2>Lugares para Visitarmos 🌍</h2>
+                <p class="section-message">Nossa listinha de destinos. Lugares que queremos conhecer e transformar em memórias inesquecíveis ✈️</p>
+                <div class="lugares-container">
+                    <div class="add-container">
+                        <input type="text" id="novoLugar" placeholder="Adicionar um lugar">
+                        <button onclick="adicionarLugar()">Adicionar</button>
+                    </div>
+                    <p id="msgFofo"></p>
+                    <div id="lugaresChecklist"></div>
+                </div>
+            </div>
+
+            <div id="jogo" class="aba">
+                <h2>Jogo da Memória 🎮</h2>
+                <div class="game-info">
+                    <p>Pares encontrados: <span id="matches">0</span> / <span id="total-pairs">0</span></p>
+                    <p>Tentativas: <span id="attempts">0</span></p>
+                    <p id="game-message"></p>
+                    <button onclick="startGame()">Começar o Jogo!</button>
+                </div>
+                <div id="memory-game-board" class="memory-game-board"></div>
+            </div>
+
+            <div id="feedback" class="aba">
+                <h2>Nosso Canal de Comunicação</h2>
+                <div class="feedback-container">
+                    <div class="form-box">
+                        <h3>Algo te incomodou?</h3>
+                        <p>Conte o que aconteceu para resolvermos juntos.</p>
+                        <form id="complainForm" action="https://formspree.io/f/mblanlwn" method="POST">
+                            <input type="hidden" name="_subject" value="Reclamação do Site do Amor">
+                            <textarea name="message" placeholder="Escreva sua reclamação aqui..." required></textarea>
+                            <button type="submit">Enviar Reclamação</button>
+                            <p id="complainMessage" class="feedback-message"></p>
+                        </form>
+                    </div>
+                    
+                    <div class="form-box">
+                        <h3>Algo te deixou feliz?</h3>
+                        <p>Compartilhe coisas boas para espalharmos amor!</p>
+                        <form id="complimentForm" action="https://formspree.io/f/mblanlwn" method="POST">
+                            <input type="hidden" name="_subject" value="Elogio do Site do Amor">
+                            <textarea name="message" placeholder="Escreva seu elogio aqui..." required></textarea>
+                            <button type="submit">Enviar Elogio</button>
+                            <p id="complimentMessage" class="feedback-message"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
